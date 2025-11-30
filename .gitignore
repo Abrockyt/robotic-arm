@@ -1,0 +1,40 @@
+# ROS 2 Workspace .gitignore
+
+# Build artifacts
+build/
+install/
+log/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+dist/
+*.egg
+
+# Environment
+.env
+*.swp
+*.swo
+*~
+
+# IDE
+.vscode/
+.idea/
+*.code-workspace
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Test results
+test_results/
+*.pytest_cache/
+
+# Temporary files
+*.tmp
+*.bak
+*.orig

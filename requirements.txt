@@ -1,0 +1,18 @@
+# Python package requirements for med_delivery_sim workspace
+
+# Core dependencies
+groq>=0.4.0              # Groq API client for AI chatbot
+python-dotenv>=1.0.0     # Environment variable management
+
+# Optional ML/AI dependencies (uncomment as needed)
+# opencv-python>=4.8.0   # Computer vision
+# torch>=2.0.0           # PyTorch for ML models
+# numpy>=1.24.0          # Numerical computing
+# scikit-learn>=1.3.0    # Machine learning utilities
+
+# Development and testing
+pytest>=7.4.0            # Testing framework
+pytest-mock>=3.11.0      # Mocking for tests
+
+# Note: ROS 2 packages should be installed via apt/rosdep, not pip
+# This file only lists non-ROS Python dependencies

@@ -1,0 +1,299 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="med_robot">
+
+  <!-- ==================== PROPERTIES ==================== -->
+  <!-- Note: pi is already defined in xacro, so we use ${pi} directly -->
+  
+  <!-- Base dimensions -->
+  <xacro:property name="base_length" value="0.15"/>
+  <xacro:property name="base_width" value="0.15"/>
+  <xacro:property name="base_height" value="0.05"/>
+  
+  <!-- Link dimensions -->
+  <xacro:property name="link1_length" value="0.3"/>
+  <xacro:property name="link1_radius" value="0.04"/>
+  
+  <xacro:property name="link2_length" value="0.25"/>
+  <xacro:property name="link2_radius" value="0.035"/>
+  
+  <xacro:property name="link3_length" value="0.2"/>
+  <xacro:property name="link3_radius" value="0.03"/>
+  
+  <!-- Gripper dimensions -->
+  <xacro:property name="gripper_base_length" value="0.06"/>
+  <xacro:property name="gripper_base_radius" value="0.025"/>
+  
+  <xacro:property name="finger_length" value="0.08"/>
+  <xacro:property name="finger_width" value="0.015"/>
+  <xacro:property name="finger_height" value="0.04"/>
+  
+  <!-- Material densities (kg/m^3) -->
+  <xacro:property name="steel_density" value="7850"/>
+  <xacro:property name="aluminum_density" value="2700"/>
+
+  <!-- ==================== MATERIALS ==================== -->
+  <material name="blue">
+    <color rgba="0.2 0.4 0.8 1.0"/>
+  </material>
+  
+  <material name="grey">
+    <color rgba="0.5 0.5 0.5 1.0"/>
+  </material>
+  
+  <material name="silver">
+    <color rgba="0.7 0.7 0.7 1.0"/>
+  </material>
+  
+  <material name="black">
+    <color rgba="0.1 0.1 0.1 1.0"/>
+  </material>
+  
+  <material name="red">
+    <color rgba="0.8 0.2 0.2 1.0"/>
+  </material>
+
+  <!-- ==================== MACROS ==================== -->
+  
+  <!-- Cylinder inertia macro -->
+  <xacro:macro name="cylinder_inertia" params="mass radius length">
+    <inertia
+      ixx="${mass * (3 * radius * radius + length * length) / 12}"
+      iyy="${mass * (3 * radius * radius + length * length) / 12}"
+      izz="${mass * radius * radius / 2}"
+      ixy="0" ixz="0" iyz="0"/>
+  </xacro:macro>
+  
+  <!-- Box inertia macro -->
+  <xacro:macro name="box_inertia" params="mass x y z">
+    <inertia
+      ixx="${mass * (y*y + z*z) / 12}"
+      iyy="${mass * (x*x + z*z) / 12}"
+      izz="${mass * (x*x + y*y) / 12}"
+      ixy="0" ixz="0" iyz="0"/>
+  </xacro:macro>
+
+  <!-- ==================== BASE LINK ==================== -->
+  <link name="world"/>
+  
+  <link name="base_link">
+    <visual>
+      <geometry>
+        <box size="${base_length} ${base_width} ${base_height}"/>
+      </geometry>
+      <material name="grey"/>
+    </visual>
+    <collision>
+      <geometry>
+        <box size="${base_length} ${base_width} ${base_height}"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <mass value="2.0"/>
+      <xacro:box_inertia mass="2.0" x="${base_length}" y="${base_width}" z="${base_height}"/>
+    </inertial>
+  </link>
+  
+  <joint name="world_to_base" type="fixed">
+    <parent link="world"/>
+    <child link="base_link"/>
+    <origin xyz="0 0 ${base_height/2}" rpy="0 0 0"/>
+  </joint>
+
+  <!-- ==================== JOINT 1: BASE ROTATION ==================== -->
+  <joint name="joint1" type="revolute">
+    <parent link="base_link"/>
+    <child link="link1"/>
+    <origin xyz="0 0 ${base_height/2}" rpy="0 0 0"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="${-pi}" upper="${pi}" effort="50.0" velocity="2.0"/>
+    <dynamics damping="0.7" friction="0.5"/>
+  </joint>
+  
+  <link name="link1">
+    <visual>
+      <origin xyz="0 0 ${link1_length/2}" rpy="0 0 0"/>
+      <geometry>
+        <cylinder radius="${link1_radius}" length="${link1_length}"/>
+      </geometry>
+      <material name="blue"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 ${link1_length/2}" rpy="0 0 0"/>
+      <geometry>
+        <cylinder radius="${link1_radius}" length="${link1_length}"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <origin xyz="0 0 ${link1_length/2}" rpy="0 0 0"/>
+      <mass value="1.5"/>
+      <xacro:cylinder_inertia mass="1.5" radius="${link1_radius}" length="${link1_length}"/>
+    </inertial>
+  </link>
+
+  <!-- ==================== JOINT 2: SHOULDER ==================== -->
+  <joint name="joint2" type="revolute">
+    <parent link="link1"/>
+    <child link="link2"/>
+    <origin xyz="0 0 ${link1_length}" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="${-pi/2}" upper="${pi/2}" effort="40.0" velocity="1.5"/>
+    <dynamics damping="0.7" friction="0.5"/>
+  </joint>
+  
+  <link name="link2">
+    <visual>
+      <origin xyz="0 0 ${link2_length/2}" rpy="0 0 0"/>
+      <geometry>
+        <cylinder radius="${link2_radius}" length="${link2_length}"/>
+      </geometry>
+      <material name="silver"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 ${link2_length/2}" rpy="0 0 0"/>
+      <geometry>
+        <cylinder radius="${link2_radius}" length="${link2_length}"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <origin xyz="0 0 ${link2_length/2}" rpy="0 0 0"/>
+      <mass value="1.2"/>
+      <xacro:cylinder_inertia mass="1.2" radius="${link2_radius}" length="${link2_length}"/>
+    </inertial>
+  </link>
+
+  <!-- ==================== JOINT 3: ELBOW ==================== -->
+  <joint name="joint3" type="revolute">
+    <parent link="link2"/>
+    <child link="link3"/>
+    <origin xyz="0 0 ${link2_length}" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="${-pi/2}" upper="${pi/2}" effort="30.0" velocity="1.5"/>
+    <dynamics damping="0.5" friction="0.3"/>
+  </joint>
+  
+  <link name="link3">
+    <visual>
+      <origin xyz="0 0 ${link3_length/2}" rpy="0 0 0"/>
+      <geometry>
+        <cylinder radius="${link3_radius}" length="${link3_length}"/>
+      </geometry>
+      <material name="blue"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 ${link3_length/2}" rpy="0 0 0"/>
+      <geometry>
+        <cylinder radius="${link3_radius}" length="${link3_length}"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <origin xyz="0 0 ${link3_length/2}" rpy="0 0 0"/>
+      <mass value="0.8"/>
+      <xacro:cylinder_inertia mass="0.8" radius="${link3_radius}" length="${link3_length}"/>
+    </inertial>
+  </link>
+
+  <!-- ==================== JOINT 4: WRIST (GRIPPER BASE) ==================== -->
+  <joint name="joint4" type="revolute">
+    <parent link="link3"/>
+    <child link="gripper_base"/>
+    <origin xyz="0 0 ${link3_length}" rpy="0 0 0"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="${-pi}" upper="${pi}" effort="20.0" velocity="2.0"/>
+    <dynamics damping="0.3" friction="0.2"/>
+  </joint>
+  
+  <link name="gripper_base">
+    <visual>
+      <origin xyz="0 0 ${gripper_base_length/2}" rpy="0 0 0"/>
+      <geometry>
+        <cylinder radius="${gripper_base_radius}" length="${gripper_base_length}"/>
+      </geometry>
+      <material name="black"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 ${gripper_base_length/2}" rpy="0 0 0"/>
+      <geometry>
+        <cylinder radius="${gripper_base_radius}" length="${gripper_base_length}"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <origin xyz="0 0 ${gripper_base_length/2}" rpy="0 0 0"/>
+      <mass value="0.3"/>
+      <xacro:cylinder_inertia mass="0.3" radius="${gripper_base_radius}" length="${gripper_base_length}"/>
+    </inertial>
+  </link>
+
+  <!-- ==================== GRIPPER FINGERS ==================== -->
+  
+  <!-- Left Finger -->
+  <joint name="left_finger_joint" type="prismatic">
+    <parent link="gripper_base"/>
+    <child link="left_finger"/>
+    <origin xyz="${gripper_base_radius + finger_width/2} 0 ${gripper_base_length}" rpy="0 0 0"/>
+    <axis xyz="1 0 0"/>
+    <limit lower="0.0" upper="0.04" effort="10.0" velocity="0.5"/>
+    <dynamics damping="0.1" friction="0.1"/>
+  </joint>
+  
+  <link name="left_finger">
+    <visual>
+      <origin xyz="0 0 ${finger_length/2}" rpy="0 0 0"/>
+      <geometry>
+        <box size="${finger_width} ${finger_height} ${finger_length}"/>
+      </geometry>
+      <material name="red"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 ${finger_length/2}" rpy="0 0 0"/>
+      <geometry>
+        <box size="${finger_width} ${finger_height} ${finger_length}"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <origin xyz="0 0 ${finger_length/2}" rpy="0 0 0"/>
+      <mass value="0.05"/>
+      <xacro:box_inertia mass="0.05" x="${finger_width}" y="${finger_height}" z="${finger_length}"/>
+    </inertial>
+  </link>
+  
+  <!-- Right Finger -->
+  <joint name="right_finger_joint" type="prismatic">
+    <parent link="gripper_base"/>
+    <child link="right_finger"/>
+    <origin xyz="${-(gripper_base_radius + finger_width/2)} 0 ${gripper_base_length}" rpy="0 0 0"/>
+    <axis xyz="1 0 0"/>
+    <limit lower="-0.04" upper="0.0" effort="10.0" velocity="0.5"/>
+    <dynamics damping="0.1" friction="0.1"/>
+  </joint>
+  
+  <link name="right_finger">
+    <visual>
+      <origin xyz="0 0 ${finger_length/2}" rpy="0 0 0"/>
+      <geometry>
+        <box size="${finger_width} ${finger_height} ${finger_length}"/>
+      </geometry>
+      <material name="red"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 ${finger_length/2}" rpy="0 0 0"/>
+      <geometry>
+        <box size="${finger_width} ${finger_height} ${finger_length}"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <origin xyz="0 0 ${finger_length/2}" rpy="0 0 0"/>
+      <mass value="0.05"/>
+      <xacro:box_inertia mass="0.05" x="${finger_width}" y="${finger_height}" z="${finger_length}"/>
+    </inertial>
+  </link>
+  
+  <!-- End effector frame for convenience -->
+  <link name="end_effector"/>
+  
+  <joint name="gripper_to_ee" type="fixed">
+    <parent link="gripper_base"/>
+    <child link="end_effector"/>
+    <origin xyz="0 0 ${gripper_base_length + finger_length}" rpy="0 0 0"/>
+  </joint>
+
+</robot>
