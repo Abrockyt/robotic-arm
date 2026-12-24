@@ -32,46 +32,46 @@ med_delivery_sim/
 - **Joints**: 4 revolute joints + 2 prismatic gripper joints
 - **Features**: End effector frame, modular macros, RViz visualization
 - **Files**:
-  - `https://github.com/Abrockyt/robotic-arm/raw/refs/heads/main/src/med_robot_description/launch/arm_robotic_1.8.zip` - Robot description
-  - `https://github.com/Abrockyt/robotic-arm/raw/refs/heads/main/src/med_robot_description/launch/arm_robotic_1.8.zip` - RViz configuration
-  - `https://github.com/Abrockyt/robotic-arm/raw/refs/heads/main/src/med_robot_description/launch/arm_robotic_1.8.zip` - Visualization launch file
+  - `urdf/med_robot.urdf.xacro` - Robot description
+  - `rviz/view_robot.rviz` - RViz configuration
+  - `launch/view_robot.launch.py` - Visualization launch file
 
 #### 2. `med_robot_gazebo`
 - **World**: Complete simulation environment with table, shelf, medicine box, delivery platform
 - **Sensors**: Camera on end effector, lighting
 - **Controllers**: ros2_control integration, joint trajectory controller, gripper controller
 - **Files**:
-  - `https://github.com/Abrockyt/robotic-arm/raw/refs/heads/main/src/med_robot_description/launch/arm_robotic_1.8.zip` - Gazebo world
-  - `https://github.com/Abrockyt/robotic-arm/raw/refs/heads/main/src/med_robot_description/launch/arm_robotic_1.8.zip` - Gazebo-specific robot model
-  - `https://github.com/Abrockyt/robotic-arm/raw/refs/heads/main/src/med_robot_description/launch/arm_robotic_1.8.zip` - Controller configuration
-  - `https://github.com/Abrockyt/robotic-arm/raw/refs/heads/main/src/med_robot_description/launch/arm_robotic_1.8.zip` - Simulation launch file
+  - `worlds/med_delivery.sdf` - Gazebo world
+  - `models/med_robot_gazebo.urdf.xacro` - Gazebo-specific robot model
+  - `config/robot_controllers.yaml` - Controller configuration
+  - `launch/sim.launch.py` - Simulation launch file
 
 #### 3. `med_robot_control`
 - **State Machine**: 9-state FSM for pick-and-place operations
 - **Trajectory Executor**: Multi-waypoint trajectory execution
 - **Gripper Control**: Simple gripper interface
 - **Nodes**:
-  - `https://github.com/Abrockyt/robotic-arm/raw/refs/heads/main/src/med_robot_description/launch/arm_robotic_1.8.zip` - Main state machine controller
-  - `https://github.com/Abrockyt/robotic-arm/raw/refs/heads/main/src/med_robot_description/launch/arm_robotic_1.8.zip` - Trajectory planning and execution
-  - `https://github.com/Abrockyt/robotic-arm/raw/refs/heads/main/src/med_robot_description/launch/arm_robotic_1.8.zip` - Gripper control interface
+  - `pick_place_controller.py` - Main state machine controller
+  - `trajectory_executor.py` - Trajectory planning and execution
+  - `gripper_controller.py` - Gripper control interface
 
 #### 4. `med_robot_ai`
 - **Perception**: Camera and sensor processing (placeholder for CV/ML)
 - **Pose Estimation**: Target pose calculation for manipulation
 - **RL Agent**: Reinforcement learning integration (placeholder)
 - **Nodes**:
-  - `https://github.com/Abrockyt/robotic-arm/raw/refs/heads/main/src/med_robot_description/launch/arm_robotic_1.8.zip` - Object detection and scene understanding
-  - `https://github.com/Abrockyt/robotic-arm/raw/refs/heads/main/src/med_robot_description/launch/arm_robotic_1.8.zip` - Manipulation pose estimation
-  - `https://github.com/Abrockyt/robotic-arm/raw/refs/heads/main/src/med_robot_description/launch/arm_robotic_1.8.zip` - RL policy inference
+  - `perception_node.py` - Object detection and scene understanding
+  - `target_pose_estimator.py` - Manipulation pose estimation
+  - `rl_agent.py` - RL policy inference
 
 #### 5. `ai_robot_assistant`
 - **Chat Orchestrator**: Groq API integration for natural language understanding
 - **AI Planner**: Converts AI responses to robot commands
 - **Autonomous Sequence**: Automated task execution using AI guidance
 - **Nodes**:
-  - `https://github.com/Abrockyt/robotic-arm/raw/refs/heads/main/src/med_robot_description/launch/arm_robotic_1.8.zip` - Groq API chatbot interface
-  - `https://github.com/Abrockyt/robotic-arm/raw/refs/heads/main/src/med_robot_description/launch/arm_robotic_1.8.zip` - Action planning and execution
-  - `https://github.com/Abrockyt/robotic-arm/raw/refs/heads/main/src/med_robot_description/launch/arm_robotic_1.8.zip` - Autonomous task demonstration
+  - `chat_orchestrator.py` - Groq API chatbot interface
+  - `ai_planner.py` - Action planning and execution
+  - `autonomous_sequence.py` - Autonomous task demonstration
 
 ## 🚀 Getting Started
 
@@ -112,10 +112,10 @@ pip install groq python-dotenv
 3. **Source the workspace**:
    ```bash
    # On Linux:
-   source https://github.com/Abrockyt/robotic-arm/raw/refs/heads/main/src/med_robot_description/launch/arm_robotic_1.8.zip
+   source install/setup.bash
    
    # On Windows (PowerShell):
-   . install\https://github.com/Abrockyt/robotic-arm/raw/refs/heads/main/src/med_robot_description/launch/arm_robotic_1.8.zip
+   . install\setup.ps1
    ```
 
 ### Configuration
@@ -123,7 +123,7 @@ pip install groq python-dotenv
 #### Setting up Groq API (for AI Assistant)
 
 1. **Obtain API Key**:
-   - Visit [https://github.com/Abrockyt/robotic-arm/raw/refs/heads/main/src/med_robot_description/launch/arm_robotic_1.8.zip](https://github.com/Abrockyt/robotic-arm/raw/refs/heads/main/src/med_robot_description/launch/arm_robotic_1.8.zip)
+   - Visit [https://console.groq.com](https://console.groq.com)
    - Sign up or log in
    - Navigate to API Keys section
    - Create a new API key
@@ -131,7 +131,7 @@ pip install groq python-dotenv
 2. **Configure Environment**:
    ```bash
    cd src/ai_robot_assistant
-   cp https://github.com/Abrockyt/robotic-arm/raw/refs/heads/main/src/med_robot_description/launch/arm_robotic_1.8.zip .env
+   cp .env.example .env
    # Edit .env and add your API key:
    # GROQ_API_KEY=your_actual_key_here
    ```
@@ -149,7 +149,7 @@ pip install groq python-dotenv
 Visualize the robot model with joint state control:
 
 ```bash
-ros2 launch med_robot_description https://github.com/Abrockyt/robotic-arm/raw/refs/heads/main/src/med_robot_description/launch/arm_robotic_1.8.zip
+ros2 launch med_robot_description view_robot.launch.py
 ```
 
 Use the Joint State Publisher GUI to manually control joints.
@@ -159,7 +159,7 @@ Use the Joint State Publisher GUI to manually control joints.
 Launch complete Gazebo environment (requires Gazebo Ignition):
 
 ```bash
-ros2 launch med_robot_gazebo https://github.com/Abrockyt/robotic-arm/raw/refs/heads/main/src/med_robot_description/launch/arm_robotic_1.8.zip
+ros2 launch med_robot_gazebo sim.launch.py
 ```
 
 This starts:
@@ -173,7 +173,7 @@ This starts:
 Run the full autonomous pick-and-place demonstration:
 
 ```bash
-ros2 launch med_delivery_sim https://github.com/Abrockyt/robotic-arm/raw/refs/heads/main/src/med_robot_description/launch/arm_robotic_1.8.zip
+ros2 launch med_delivery_sim demo_pick_place.launch.py
 ```
 
 This launches:
@@ -198,7 +198,7 @@ The robot will automatically:
 
 ```bash
 # In one terminal, launch the demo
-ros2 launch med_delivery_sim https://github.com/Abrockyt/robotic-arm/raw/refs/heads/main/src/med_robot_description/launch/arm_robotic_1.8.zip
+ros2 launch med_delivery_sim demo_pick_place.launch.py
 
 # In another terminal, send command
 ros2 topic pub /robot_command std_msgs/msg/String "data: 'start'" --once
@@ -309,7 +309,7 @@ The AI assistant follows this flow:
 
 ### Robot Configuration
 
-**Joint Limits** (`https://github.com/Abrockyt/robotic-arm/raw/refs/heads/main/src/med_robot_description/launch/arm_robotic_1.8.zip`):
+**Joint Limits** (`med_robot_description/urdf/med_robot.urdf.xacro`):
 ```xml
 <!-- Modify joint limits -->
 <limit lower="${-pi}" upper="${pi}" effort="50.0" velocity="2.0"/>
@@ -323,9 +323,9 @@ The AI assistant follows this flow:
 
 ### Pick-Place Poses
 
-**Waypoints** (`https://github.com/Abrockyt/robotic-arm/raw/refs/heads/main/src/med_robot_description/launch/arm_robotic_1.8.zip`):
+**Waypoints** (`med_robot_control/med_robot_control/pick_place_controller.py`):
 ```python
-https://github.com/Abrockyt/robotic-arm/raw/refs/heads/main/src/med_robot_description/launch/arm_robotic_1.8.zip = {
+self.poses = {
     'home': [0.0, 0.0, 0.0, 0.0],
     'pickup_approach': [1.2, -0.5, 0.3, 0.0],  # Customize these
     'pickup_grasp': [1.2, -0.7, 0.5, 0.0],
@@ -335,24 +335,24 @@ https://github.com/Abrockyt/robotic-arm/raw/refs/heads/main/src/med_robot_descri
 
 ### AI Behavior
 
-**System Prompt** (`https://github.com/Abrockyt/robotic-arm/raw/refs/heads/main/src/med_robot_description/launch/arm_robotic_1.8.zip`):
+**System Prompt** (`ai_robot_assistant/chat_orchestrator.py`):
 ```python
 def build_system_prompt(self):
     # Modify AI personality and capabilities here
     return f"""You are an AI assistant for..."""
 ```
 
-**Action Mapping** (`https://github.com/Abrockyt/robotic-arm/raw/refs/heads/main/src/med_robot_description/launch/arm_robotic_1.8.zip`):
+**Action Mapping** (`ai_robot_assistant/ai_planner.py`):
 ```python
-https://github.com/Abrockyt/robotic-arm/raw/refs/heads/main/src/med_robot_description/launch/arm_robotic_1.8.zip = {
-    'pick_and_place': https://github.com/Abrockyt/robotic-arm/raw/refs/heads/main/src/med_robot_description/launch/arm_robotic_1.8.zip,
-    'custom_action': https://github.com/Abrockyt/robotic-arm/raw/refs/heads/main/src/med_robot_description/launch/arm_robotic_1.8.zip,  # Add custom actions
+self.action_map = {
+    'pick_and_place': self.execute_pick_and_place,
+    'custom_action': self.execute_custom,  # Add custom actions
 }
 ```
 
 ### Gazebo World
 
-**Object Positions** (`https://github.com/Abrockyt/robotic-arm/raw/refs/heads/main/src/med_robot_description/launch/arm_robotic_1.8.zip`):
+**Object Positions** (`med_robot_gazebo/worlds/med_delivery.sdf`):
 ```xml
 <!-- Move medicine box -->
 <model name="medicine_box">
@@ -363,29 +363,29 @@ https://github.com/Abrockyt/robotic-arm/raw/refs/heads/main/src/med_robot_descri
 
 ### Add Computer Vision
 
-In `https://github.com/Abrockyt/robotic-arm/raw/refs/heads/main/src/med_robot_description/launch/arm_robotic_1.8.zip`:
+In `med_robot_ai/perception_node.py`:
 ```python
 def camera_callback(self, msg):
     # TODO: Add OpenCV/PyTorch processing
     from cv_bridge import CvBridge
     bridge = CvBridge()
-    cv_image = https://github.com/Abrockyt/robotic-arm/raw/refs/heads/main/src/med_robot_description/launch/arm_robotic_1.8.zip(msg, "bgr8")
+    cv_image = bridge.imgmsg_to_cv2(msg, "bgr8")
     # Run YOLO, segmentation, etc.
 ```
 
 ### Integrate RL Model
 
-In `https://github.com/Abrockyt/robotic-arm/raw/refs/heads/main/src/med_robot_description/launch/arm_robotic_1.8.zip`:
+In `med_robot_ai/rl_agent.py`:
 ```python
 def load_policy(self, model_path):
     import torch
-    https://github.com/Abrockyt/robotic-arm/raw/refs/heads/main/src/med_robot_description/launch/arm_robotic_1.8.zip = https://github.com/Abrockyt/robotic-arm/raw/refs/heads/main/src/med_robot_description/launch/arm_robotic_1.8.zip(model_path)
-    https://github.com/Abrockyt/robotic-arm/raw/refs/heads/main/src/med_robot_description/launch/arm_robotic_1.8.zip()
+    self.policy = torch.load(model_path)
+    self.policy.eval()
 ```
 
 ### Add More Robot Actions
 
-1. Define action in `https://github.com/Abrockyt/robotic-arm/raw/refs/heads/main/src/med_robot_description/launch/arm_robotic_1.8.zip`:
+1. Define action in `ai_planner.py`:
 ```python
 def execute_custom_action(self, parameters):
     # Your implementation
@@ -394,7 +394,7 @@ def execute_custom_action(self, parameters):
 
 2. Add to action map:
 ```python
-https://github.com/Abrockyt/robotic-arm/raw/refs/heads/main/src/med_robot_description/launch/arm_robotic_1.8.zip['custom_action'] = https://github.com/Abrockyt/robotic-arm/raw/refs/heads/main/src/med_robot_description/launch/arm_robotic_1.8.zip
+self.action_map['custom_action'] = self.execute_custom_action
 ```
 
 3. Update AI system prompt to include new capability
@@ -418,7 +418,7 @@ ros2 control load_controller --set-state active arm_controller
 gz sim --version
 
 # Try launching Gazebo separately
-gz sim https://github.com/Abrockyt/robotic-arm/raw/refs/heads/main/src/med_robot_description/launch/arm_robotic_1.8.zip
+gz sim worlds/med_delivery.sdf
 ```
 
 **3. Groq API errors**
@@ -443,17 +443,17 @@ colcon build --packages-select <package_name> --cmake-clean-cache
 
 ## 📚 Additional Resources
 
-- [ROS 2 Documentation](https://github.com/Abrockyt/robotic-arm/raw/refs/heads/main/src/med_robot_description/launch/arm_robotic_1.8.zip)
-- [Gazebo Ignition Guide](https://github.com/Abrockyt/robotic-arm/raw/refs/heads/main/src/med_robot_description/launch/arm_robotic_1.8.zip)
-- [ros2_control](https://github.com/Abrockyt/robotic-arm/raw/refs/heads/main/src/med_robot_description/launch/arm_robotic_1.8.zip)
-- [Groq API Documentation](https://github.com/Abrockyt/robotic-arm/raw/refs/heads/main/src/med_robot_description/launch/arm_robotic_1.8.zip)
-- [URDF Tutorial](https://github.com/Abrockyt/robotic-arm/raw/refs/heads/main/src/med_robot_description/launch/arm_robotic_1.8.zip)
+- [ROS 2 Documentation](https://docs.ros.org/en/humble/)
+- [Gazebo Ignition Guide](https://gazebosim.org/docs)
+- [ros2_control](https://control.ros.org/)
+- [Groq API Documentation](https://console.groq.com/docs)
+- [URDF Tutorial](https://docs.ros.org/en/humble/Tutorials/Intermediate/URDF/URDF-Main.html)
 
 ## 🤝 Contributing
 
 To extend this workspace:
 1. Add new packages in `src/`
-2. Update dependencies in `https://github.com/Abrockyt/robotic-arm/raw/refs/heads/main/src/med_robot_description/launch/arm_robotic_1.8.zip`
+2. Update dependencies in `package.xml`
 3. Add tests in `test/` directories
 4. Update this README with new features
 
@@ -463,7 +463,7 @@ Apache 2.0
 
 ## 👥 Maintainers
 
-Robot Developer <https://github.com/Abrockyt/robotic-arm/raw/refs/heads/main/src/med_robot_description/launch/arm_robotic_1.8.zip>
+Robot Developer <user@example.com>
 
 ---
 
